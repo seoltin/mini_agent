@@ -1,0 +1,21 @@
+[project]
+name = "mini-agent"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "agent",email = "agent"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "openai (>=2.45.0,<3.0.0)",
+    "pydantic (>=2.13.4,<3.0.0)",
+    "requests (>=2.34.2,<3.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "mini_agent", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
