@@ -11,9 +11,15 @@ from mini_agent.logger import AgentLogger
 
 
 def main():
+    model_api_key = os.getenv("MINI_AGENT_API_KEY")
+    if not model_api_key:
+        print("错误：请设置环境变量 MINI_AGENT_API_KEY")
+        print("使用方法：export MINI_AGENT_API_KEY=你的API密钥")
+        sys.exit(1)
+
     config = AgentConfig(
         model_base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
-        model_api_key="XXX",
+        model_api_key=model_api_key,
         model_name="qwen-turbo",
         max_steps=10,
         timeout=300,
